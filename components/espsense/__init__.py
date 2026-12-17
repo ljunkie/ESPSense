@@ -63,7 +63,9 @@ async def to_code(config):
             "https://github.com/ljunkie/ESPAsyncUDP.git#9890ef891b374f4aee1e8e600cb357e93977bfea",
         )
     elif CORE.is_esp32:
-        cg.add_library("ESP32 Async UDP", None)
+        # Built-in arduino-esp32 library, enabled by its folder name (ESPHome 2026.x
+        # disables bundled Arduino libraries unless a component requests them).
+        cg.add_library("AsyncUDP", None)
 
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
