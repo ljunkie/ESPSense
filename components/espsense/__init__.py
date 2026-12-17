@@ -65,6 +65,9 @@ async def to_code(config):
     elif CORE.is_esp32:
         # Built-in arduino-esp32 library, enabled by its folder name (ESPHome 2026.x
         # disables bundled Arduino libraries unless a component requests them).
+        # AsyncUDP depends on Network in the arduino-esp32 Kconfig; ESPHome only
+        # pulls Network in for WiFi/Ethernet, so request it explicitly.
+        cg.add_library("Network", None)
         cg.add_library("AsyncUDP", None)
 
     var = cg.new_Pvariable(config[CONF_ID])
