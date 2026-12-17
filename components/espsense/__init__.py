@@ -55,7 +55,13 @@ CONFIG_SCHEMA = (
 
 async def to_code(config):
     if CORE.is_esp8266:
-        cg.add_library("ESPAsyncUDP", "")
+        # Fork of me-no-dev/ESPAsyncUDP whose library.json declares "espressif8266":
+        # ESPHome 2026.10+ (native arduino toolchain) rejects the upstream "espressif".
+        cg.add_library(
+            "ESPAsyncUDP",
+            None,
+            "https://github.com/ljunkie/ESPAsyncUDP.git#9890ef891b374f4aee1e8e600cb357e93977bfea",
+        )
     elif CORE.is_esp32:
         cg.add_library("ESP32 Async UDP", None)
 
